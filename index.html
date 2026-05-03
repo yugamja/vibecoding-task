@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 행운지수</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      padding: 60px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      width: 360px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 40px;
+    }
+
+    .result-box {
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .score {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(90deg, #f9c74f, #f8961e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: none;
+    }
+
+    .score-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      margin-top: 16px;
+      color: #a8dadc;
+      display: none;
+    }
+
+    .placeholder {
+      font-size: 3rem;
+      opacity: 0.2;
+    }
+
+    button {
+      padding: 14px 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #f9c74f, #f8961e);
+      color: #1a1a2e;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(249, 199, 79, 0.4);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ 오늘의 행운지수</h1>
+    <p class="subtitle">버튼을 눌러 오늘의 운을 확인하세요</p>
+
+    <div class="result-box">
+      <div class="placeholder" id="placeholder">🍀</div>
+      <div class="score" id="score"></div>
+      <div class="score-label" id="score-label">/ 100</div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <button onclick="getLuck()">행운 확인하기</button>
+  </div>
+
+  <script>
+    const messages = [
+      { range: [0, 20],  text: "오늘은 조용히 쉬는 날... 🌧️" },
+      { range: [21, 40], text: "평범한 하루가 될 것 같아요 😐" },
+      { range: [41, 60], text: "나쁘지 않은 하루예요! 🙂" },
+      { range: [61, 80], text: "오늘 꽤 좋은 날이에요! 😄" },
+      { range: [81, 95], text: "행운이 가득한 하루! 🌟" },
+      { range: [96, 100], text: "오늘 대박 행운의 날!! 🎉🎊" },
+    ];
+
+    function getLuck() {
+      const score = Math.floor(Math.random() * 101);
+      const msg = messages.find(m => score >= m.range[0] && score <= m.range[1]);
+
+      document.getElementById('placeholder').style.display = 'none';
+
+      const scoreEl = document.getElementById('score');
+      const labelEl = document.getElementById('score-label');
+      const msgEl = document.getElementById('message');
+
+      scoreEl.style.display = 'block';
+      labelEl.style.display = 'block';
+      msgEl.style.display = 'block';
+
+      scoreEl.textContent = score;
+      msgEl.textContent = msg.text;
+    }
+  </script>
+</body>
+</html>
